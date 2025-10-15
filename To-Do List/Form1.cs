@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -20,14 +20,16 @@ namespace To_Do_List
             InitializeComponent();
             listView1.View = View.Details;
             listView1.FullRowSelect = true;
-            listView1.Columns.Add("Задачи", 300);
-            listView1.Columns.Add("Статус", 150);
+            listView1.Columns.Add("Задачи", 350);
+            listView1.Columns.Add("Статус", 120);
+            listView1.Columns.Add("Создана", 150);
             LoadTasks();
         }
         public class TaskItem
         {
             public string Title { get; set; }
             public string Status { get; set; }
+            public DateTime CreatedTime { get; set; }
         }
         private void SaveTasks()
         {
@@ -39,7 +41,8 @@ namespace To_Do_List
                     taskToSave.Add(new TaskItem
                     {
                         Title = item.Text,
-                        Status = item.SubItems[1].Text
+                        Status = item.SubItems[1].Text,
+                        CreatedTime = DateTime.Parse(item.SubItems[2].Text)
                     });
 
                 }
@@ -66,6 +69,7 @@ namespace To_Do_List
                     {
                         ListViewItem item = new ListViewItem(task.Title);
                         item.SubItems.Add(task.Status);
+                        item.SubItems.Add(task.CreatedTime.ToString("dd.MM.yyyy HH:mm"));
                         listView1.Items.Add(item);
                     }
                 }
@@ -95,6 +99,7 @@ namespace To_Do_List
            ListViewItem item = new ListViewItem(textBox1.Text.Trim());
             listView1.Items.Add(item);
             item.SubItems.Add("Выполняется");
+            item.SubItems.Add(DateTime.Now.ToString("dd.MM.yyyy HH:mm"));
 
 
             textBox1.Clear();
